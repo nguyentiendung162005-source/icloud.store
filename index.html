@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>iCloudStore - Cửa hàng sản phẩm số</title>
+<style>
+:root{--blue:#2879e8;--dark:#101d35;--bg:#f3f6fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243b}
+header{background:var(--dark);color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:bold;color:#69aaff}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:#69aaff}
+.hero{background:linear-gradient(135deg,#10213d,#2469bd);padding:75px 20px;text-align:center;color:white}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{color:#d5e6ff;line-height:1.7}
+.container{max-width:1050px;margin:35px auto;padding:0 17px}
+.card{background:white;padding:24px;border-radius:15px;margin-bottom:22px;box-shadow:0 5px 25px #152a4510}
+.product{text-align:center;max-width:570px;margin:auto;border:1px solid #e4ebf5}
+.price{font-size:39px;color:var(--blue);font-weight:bold;margin:20px}
+button,.btn{background:var(--blue);color:white;padding:12px 19px;border:0;border-radius:9px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#155fc2}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #dce3ee;border-radius:8px;font-size:14px}
+label{font-size:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.item{background:#f4f7fc;padding:17px;border-radius:11px}
+.muted{color:#718096;font-size:14px;line-height:1.7}
+.badge{display:inline-block;padding:6px 11px;background:#fff1d6;color:#966000;border-radius:20px;font-size:12px}
+.hidden{display:none!important}
+.notice{background:#e9f4ff;padding:13px;border-radius:9px;margin:12px 0;line-height:1.6}
+footer{background:var(--dark);color:white;padding:30px;text-align:center;line-height:2;margin-top:40px}
+hr{border:0;border-top:1px solid #e8edf4;margin:20px 0}
+.small{font-size:12px;color:#718096}
+@media(max-width:600px){.hero h1{font-size:29px}header{justify-content:center}nav{justify-content:center}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">☁ iCloudStore</div>
+  <nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#product">Sản phẩm</a>
+    <a href="#account">Tài khoản</a>
+    <a href="#history">Đơn hàng</a>
+    <a href="#support">Hỗ trợ</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Chào mừng đến iCloudStore</h1>
+  <p>Cửa hàng sản phẩm số<br>Nhanh chóng - Tiện lợi - Hỗ trợ khách hàng</p>
+  <a href="#product" class="btn">Khám phá sản phẩm</a>
+</section>
+
+<main class="container">
+
+<section class="card product" id="product">
+  <h2>☁ Sản phẩm iCloudStore</h2>
+  <p class="muted">Sản phẩm hỗ trợ quản lý thiết bị từ xa,
+  chỉ sử dụng trên thiết bị thuộc quyền sở hữu hoặc được ủy quyền.</p>
+  <div class="price">35.000đ</div>
+  <p><span class="badge">Thanh toán chuyển khoản</span></p>
+  <button onclick="createOrder()">MUA NGAY</button>
+</section>
+
+<section class="card hidden" id="payment">
+  <h2>💳 Thanh toán đơn hàng</h2>
+  <div class="notice">
+    <b>Ngân hàng:</b> Techcombank<br>
+    <b>Số tài khoản:</b> 5620123456<br>
+    <b>Chủ tài khoản:</b> Nguyen Tien Dung<br>
+    <b>Số tiền:</b> 35.000đ<br>
+    <b>Nội dung:</b> <span id="orderCode"></span>
+  </div>
+  <button onclick="copyTransfer()">Sao chép nội dung</button>
+  <hr>
+  <h3>Gửi biên lai thanh toán</h3>
+  <label>Ảnh biên lai</label>
+  <input type="file" id="receipt" accept="image/*">
+  <p class="small">Ảnh chỉ được xem trước trên trình duyệt trong bản demo này.</p>
+  <img id="preview" class="hidden" style="max-width:100%;max-height:250px;border-radius:10px">
+  <button onclick="submitOrder()">GỬI YÊU CẦU XÁC NHẬN</button>
+  <div id="paymentMessage" class="notice hidden"></div>
+</section>
+
+<section class="card" id="account">
+  <h2>👤 Tài khoản khách hàng</h2>
+  <div class="grid">
+    <div class="item">
+      <h3>Đăng ký</h3>
+      <input id="regName" placeholder="Họ và tên">
+      <input id="regEmail" type="email" placeholder="Địa chỉ Gmail">
+      <input id="regPass" type="password" placeholder="Mật khẩu">
+      <button onclick="register()">Đăng ký</button>
+    </div>
+    <div class="item">
+      <h3>Đăng nhập</h3>
+      <input id="loginEmail" type="email" placeholder="Gmail">
+      <input id="loginPass" type="password" placeholder="Mật khẩu">
+      <button onclick="login()">Đăng nhập</button>
+      <p><a href="#forgot">Quên mật khẩu?</a></p>
+    </div>
+  </div>
+  <div id="userInfo" class="notice hidden"></div>
+  <div id="forgot" class="item">
+    <h3>Quên mật khẩu</h3>
+    <input type="email" id="forgotEmail" placeholder="Nhập Gmail đăng ký">
+    <button onclick="alert('Bản chính thức cần máy chủ gửi email đặt lại mật khẩu.')">Yêu cầu đặt lại mật khẩu</button>
+  </div>
+</section>
+
+<section class="card" id="history">
+  <h2>📦 Lịch sử mua hàng</h2>
+  <div id="historyList" class="muted">Chưa có đơn hàng.</div>
+  <hr>
+  <h2>💰 Lịch sử nạp tiền</h2>
+  <p class="muted">Lịch sử nạp tiền sẽ được lưu trên máy chủ khi triển khai bản chính thức.</p>
+</section>
+
+<section class="card">
+  <h2>🛠 Quản trị Admin</h2>
+  <p class="muted">Trang quản trị chính thức cần đăng nhập riêng và kiểm tra quyền Admin từ máy chủ.</p>
+  <p>Chức năng dự kiến:</p>
+  <div class="grid">
+    <div class="item">Quản lý khách hàng</div>
+    <div class="item">Duyệt đơn hàng</div>
+    <div class="item">Quản lý giao dịch</div>
+    <div class="item">Lịch sử mua hàng</div>
+  </div>
+</section>
+
+<section class="card" id="support">
+  <h2>☎ Liên hệ hỗ trợ</h2>
+  <p>Điện thoại / Zalo: <b>0386539051</b></p>
+  <p>Telegram: <b>@nguyentiendung1607</b></p>
+  <a class="btn" href="https://zalo.me/0386539051">Liên hệ Zalo</a>
+  <a class="btn" href="https://t.me/nguyentiendung1607">Telegram</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">☁ iCloudStore</div>
+  © 2026 iCloudStore<br>
+  Cảm ơn quý khách đã sử dụng dịch vụ!
+</footer>
+
+<script>
+let currentOrder = "";
+let currentUser = null;
+
+function createOrder(){
+  currentOrder = "ICLOUD" + Date.now().toString().slice(-9);
+  document.getElementById("orderCode").textContent=currentOrder;
+  document.getElementById("payment").classList.remove("hidden");
+  document.getElementById("payment").scrollIntoView({behavior:"smooth"});
+}
+
+function copyTransfer(){
+  navigator.clipboard.writeText(currentOrder)
+  .then(()=>alert("Đã sao chép mã đơn hàng!"))
+  .catch(()=>alert(currentOrder));
+}
+
+document.getElementById("receipt").addEventListener("change",function(){
+  const file=this.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){
+    alert("Vui lòng chọn ảnh hợp lệ");
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=document.getElementById("preview");
+    img.src=e.target.result;
+    img.classList.remove("hidden");
+  };
+  reader.readAsDataURL(file);
+});
+
+function submitOrder(){
+  if(!currentOrder){
+    alert("Vui lòng tạo đơn hàng trước");
+    return;
+  }
+  if(!document.getElementById("receipt").files.length){
+    alert("Vui lòng chọn ảnh biên lai");
+    return;
+  }
+  const msg=document.getElementById("paymentMessage");
+  msg.textContent="Đơn hàng "+currentOrder+
+  " đã được chuẩn bị thông tin. Bản demo chưa gửi ảnh lên máy chủ. Vui lòng liên hệ Admin để xác nhận giao dịch.";
+  msg.classList.remove("hidden");
+}
+
+function register(){
+  const name=document.getElementById("regName").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const pass=document.getElementById("regPass").value;
+  if(!name||!email||!pass){
+    alert("Vui lòng điền đầy đủ thông tin");
+    return;
+  }
+  alert("Đăng ký thật cần backend bảo mật. Không lưu mật khẩu trong trình duyệt.");
+}
+
+function login(){
+  alert("Đăng nhập chính thức cần kết nối máy chủ xác thực.");
+}
+
+</script>
+</body>
+</html>
